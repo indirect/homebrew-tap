@@ -10,10 +10,8 @@ class KarabinerElementsAppProfiles < Formula
     prefix.install "net.sabi.Karabiner-Elements-App-Profiles.plist"
   end
 
-  plist_options :startup => true
-
-  def plist
-    (prefix/"net.sabi.Karabiner-Elements-App-Profiles.plist").read
+  service do
+    name macos: "net.sabi.Karabiner-Elements-App-Profiles"
   end
 
   test do
